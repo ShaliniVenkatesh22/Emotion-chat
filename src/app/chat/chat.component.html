@@ -1,0 +1,43 @@
+<div class="chat-shell">
+  <div class="header">Emotion-Changer Chat</div>
+
+  <div class="messages">
+    <div *ngFor="let m of messages" class="bubble" [moodColor]="m.mood">
+
+      <div class="text">
+        <ng-container [ngSwitch]="m.mood">
+
+          <span *ngSwitchCase="'happy'">{{ m.text }} {{ m.mood | emoji }}</span>
+
+          <span *ngSwitchCase="'sad'">{{ m.text }} {{ m.mood | emoji }}</span>
+
+          <span *ngSwitchCase="'angry'">{{ m.text | mock }}</span>
+
+          <span *ngSwitchCase="'calm'">{{ m.text }} {{ m.mood | emoji }}</span>
+
+          <span *ngSwitchCase="'love'">{{ m.text | mock }} {{ m.mood | emoji }}</span>
+
+          <span *ngSwitchDefault>{{ m.text }}</span>
+
+        </ng-container>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="composer">
+    <input placeholder="Type a message" [(ngModel)]="inputText" (keyup.enter)="send()" />
+
+    <select [(ngModel)]="selectedMood">
+      <option value="happy">happy</option>
+      <option value="sad">sad</option>
+      <option value="angry">angry</option>
+      <option value="calm">calm</option>
+      <option value="love">love</option>
+    </select>
+
+
+    <button (click)="send()">Send</button>
+    <button (click)="clear()" class="danger">Clear</button>
+  </div>
+</div>
